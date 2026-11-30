@@ -50,6 +50,7 @@ const Login = () => {
                 <input
                   type="email"
                   name="email"
+                  data-test="login-email"
                   className="form-control"
                   placeholder="correo@ejemplo.com"
                   value={formData.email}
@@ -62,6 +63,7 @@ const Login = () => {
                 <input
                   type="password"
                   name="password"
+                  data-test="login-password"
                   className="form-control"
                   placeholder="••••••••"
                   value={formData.password}
@@ -71,6 +73,7 @@ const Login = () => {
               </div>
               <button
                 type="submit"
+                data-test="login-submit"
                 className="btn btn-dark w-100 border-cyan fw-bold mt-2"
                 style={{ color: 'var(--neon-cyan)' }}
                 disabled={isLoading}

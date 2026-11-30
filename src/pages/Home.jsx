@@ -36,6 +36,7 @@ const Home = () => {
             <div className="input-group search-box">
               <input
                 className="form-control border-dark"
+                data-test="search-input"
                 type="text"
                 placeholder="Buscar álbum o artista..."
                 value={busqueda}
@@ -51,7 +52,7 @@ const Home = () => {
 
       {error && (
         <div className="container mt-3">
-          <div className="alert alert-danger text-center">{error}</div>
+          <div className="alert alert-danger text-center" data-test="catalog-error">{error}</div>
         </div>
       )}
 
