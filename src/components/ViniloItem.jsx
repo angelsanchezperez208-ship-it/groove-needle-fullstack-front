@@ -5,7 +5,7 @@ const ViniloItem = ({ vinilo, setViniloSeleccionado }) => {
 
   return (
     <div className="col">
-      <div className="flip-card" onClick={() => setViniloSeleccionado(vinilo)}>
+      <div className="flip-card" data-test="vinilo-card" onClick={() => setViniloSeleccionado(vinilo)}>
         <div className="flip-card-inner">
           <div className="flip-card-front">
             <img src={vinilo.imagen} alt={vinilo.titulo} className="img-fluid" />

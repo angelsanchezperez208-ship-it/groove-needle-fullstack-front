@@ -36,12 +36,12 @@ const ModalVinilo = ({ vinilo, cerrarModal }) => {
   }
 
   return (
-    <div className="modal show fade d-block" tabIndex="-1" style={{ backgroundColor: 'rgba(0,0,0,0.8)' }}>
+    <div className="modal show fade d-block" tabIndex="-1" data-test="modal-vinilo" style={{ backgroundColor: 'rgba(0,0,0,0.8)' }}>
       <div className="modal-dialog modal-xl modal-dialog-centered">
         <div className="modal-content bg-dark text-white border-magenta shadow-lg">
           <div className="modal-header border-bottom border-secondary">
             <h5 className="modal-title retro-title text-magenta">Detalles del Álbum</h5>
-            <button type="button" className="btn-close btn-close-white" onClick={cerrarModal}></button>
+            <button type="button" className="btn-close btn-close-white" onClick={cerrarModal} data-test="modal-close"></button>
           </div>
           <div className="modal-body">
             <div className="row p-3">
@@ -54,17 +54,17 @@ const ModalVinilo = ({ vinilo, cerrarModal }) => {
                 />
               </div>
               <div className="col-md-6">
-                <h2 className="retro-title text-magenta">{vinilo.titulo}</h2>
+                <h2 className="retro-title text-magenta" data-test="modal-titulo">{vinilo.titulo}</h2>
                 <p className="fs-5">Artista: <span className="text-cyan">{vinilo.artista}</span></p>
                 <hr className="border-secondary" />
                 <h3 className="text-white mb-0">{precio}</h3>
 
                 {hayStock ? (
-                  <p className="text-success fw-bold mt-2 fs-5">
+                  <p className="text-success fw-bold mt-2 fs-5" data-test="modal-stock">
                     En Stock ({vinilo.stock} disponibles)
                   </p>
                 ) : (
-                  <p className="text-danger fw-bold mt-2 fs-5">Agotado</p>
+                  <p className="text-danger fw-bold mt-2 fs-5" data-test="modal-stock">Agotado</p>
                 )}
 
                 <div className="bg-black p-3 border border-secondary rounded mt-3">
@@ -77,6 +77,7 @@ const ModalVinilo = ({ vinilo, cerrarModal }) => {
                   className="btn btn-dark border-cyan fw-bold w-100 mt-4"
                   style={{ color: 'var(--neon-cyan)' }}
                   onClick={handleAgregarAlCarrito}
+                  data-test="add-to-cart-button"
                   disabled={!hayStock || agregando}
                 >
                   <FaShoppingCart className="me-2" />

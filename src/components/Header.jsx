@@ -31,27 +31,27 @@ const Header = () => {
             {usuario ? (
               <>
                 <li className="nav-item">
-                  <span className="nav-link fw-bold text-dark">
+                  <span className="nav-link fw-bold text-dark" data-test="nav-user-name">
                     <FaUserCircle className="me-1" />
                     {usuario.nombre}
                   </span>
                 </li>
                 <li className="nav-item">
-                  <Link className="nav-link fw-bold text-dark" to="/carrito">
+                  <Link className="nav-link fw-bold text-dark" to="/carrito" data-test="nav-cart-link">
                     <FaShoppingCart className="me-1" />
                     Carrito
                   </Link>
                 </li>
                 {usuario.rol === 'admin' && (
                   <li className="nav-item">
-                    <Link className="nav-link fw-bold text-dark" to="/admin">
+                    <Link className="nav-link fw-bold text-dark" to="/admin" data-test="nav-admin-link">
                       <FaTools className="me-1" />
                       Admin
                     </Link>
                   </li>
                 )}
                 <li className="nav-item">
-                  <button className="btn btn-dark btn-sm ms-2" onClick={handleLogout}>
+                  <button className="btn btn-dark btn-sm ms-2" onClick={handleLogout} data-test="logout-button">
                     <FaSignOutAlt className="me-1" />
                     Salir
                   </button>
@@ -60,12 +60,12 @@ const Header = () => {
             ) : (
               <>
                 <li className="nav-item">
-                  <Link className="nav-link fw-bold text-dark" to="/login">
+                  <Link className="nav-link fw-bold text-dark" to="/login" data-test="nav-login-link">
                     Iniciar sesión
                   </Link>
                 </li>
                 <li className="nav-item">
-                  <Link className="btn btn-dark btn-sm ms-1" to="/registro">
+                  <Link className="btn btn-dark btn-sm ms-1" to="/registro" data-test="nav-register-link">
                     Registrarse
                   </Link>
                 </li>

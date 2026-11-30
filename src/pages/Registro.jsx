@@ -50,6 +50,7 @@ const Registro = () => {
                 <input
                   type="text"
                   name="nombre"
+                  data-test="registro-nombre"
                   className="form-control"
                   placeholder="Tu nombre"
                   value={formData.nombre}
@@ -62,6 +63,7 @@ const Registro = () => {
                 <input
                   type="email"
                   name="email"
+                  data-test="registro-email"
                   className="form-control"
                   placeholder="correo@ejemplo.com"
                   value={formData.email}
@@ -74,6 +76,7 @@ const Registro = () => {
                 <input
                   type="password"
                   name="password"
+                  data-test="registro-password"
                   className="form-control"
                   placeholder="••••••••"
                   value={formData.password}
@@ -84,6 +87,7 @@ const Registro = () => {
               </div>
               <button
                 type="submit"
+                data-test="registro-submit"
                 className="btn btn-dark w-100 border-cyan fw-bold mt-2"
                 style={{ color: 'var(--neon-cyan)' }}
                 disabled={isLoading}
